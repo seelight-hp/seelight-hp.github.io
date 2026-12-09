@@ -3,232 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>年终奖计税对比器 · 单独计税还是并入更省？</title>
-<meta name="description" content="年终奖单独计税还是并入综合所得更划算？输入工资、奖金、扣除，两种算法逐项算清，直接告诉你哪种省税、差多少钱，还提醒跳档临界点。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>小工具站 · 免费、打开即用的实用计算器</title>
+<meta name="description" content="几个打开即用、不用注册的小工具：年终奖计税对比、工资条核验、报价单对照、合同风险扫描。全本地计算，数据不上传。">
 <style>
-  :root{--ink:#1a2332;--sub:#5a6472;--line:#e5e9ef;--gold:#c8912a;--green:#1a8a5a;--red:#c0392b;--bg:#f7f8fa;--card:#fff;--soft:#eef8f2;--warn:#fff8e8;--warnline:#f0dfb8;--warnink:#7a5c1e}
+  :root{--ink:#1a2332;--sub:#5a6472;--line:#e5e9ef;--gold:#c8912a;--bg:#f7f8fa;--card:#fff}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;line-height:1.65}
-  .wrap{max-width:720px;margin:0 auto;padding:0 18px 56px}
-  .hero{background:var(--ink);color:#fff;border-radius:0 0 22px 22px;padding:38px 28px 32px;margin:0 -18px 22px}
-  .hero h1{margin:0 0 10px;font-size:26px;letter-spacing:.5px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 60px}
+  .hero{background:var(--ink);color:#fff;border-radius:0 0 22px 22px;padding:46px 28px 40px;margin:0 -18px 30px}
+  .hero h1{margin:0 0 10px;font-size:28px;letter-spacing:.5px}
   .hero p{margin:0;color:#c7d0dc;font-size:15px}
-  .tag{display:inline-block;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 14px;font-size:12px;margin-top:16px;color:#e8c98a}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px;margin-bottom:14px}
-  .card h2{font-size:16px;margin:0 0 16px;padding-left:11px;border-left:4px solid var(--gold)}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
-  .field input{width:100%;font-size:18px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd;color:var(--ink);font-variant-numeric:tabular-nums}
-  .field input:focus{outline:none;border-color:var(--gold);background:#fff}
-  .hint{font-size:12px;color:var(--sub);margin-top:5px}
-  .examples{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
-  .examples button{font-size:12px;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:18px;color:var(--sub);cursor:pointer}
-  .examples button:hover{border-color:var(--gold);color:var(--gold)}
-  .calc{width:100%;font-size:17px;font-weight:600;color:#fff;background:var(--ink);border:none;border-radius:12px;padding:14px;cursor:pointer}
-  .calc:hover{background:#2a3a52}
-  #result{display:none}
-  .verdict{background:var(--soft);border-radius:14px;padding:20px 22px;margin-bottom:14px;text-align:center}
-  .verdict .big{font-size:23px;color:var(--green);font-weight:700;margin-bottom:4px}
-  .verdict .sub{font-size:14px;color:var(--sub)}
-  .win{color:var(--green);font-weight:700}
-  .lose{color:var(--sub)}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
-  th{color:var(--sub);font-weight:500;background:#fafbfc;font-size:12px}
-  td.num{text-align:right;font-variant-numeric:tabular-nums}
-  .note{background:var(--warn);border:1px solid var(--warnline);border-radius:10px;padding:13px 15px;font-size:13px;color:var(--warnink);margin-top:12px}
-  details{margin-top:12px}
-  details summary{cursor:pointer;font-size:13px;color:var(--gold);padding:6px 0}
-  .detail-row{font-size:12px;color:var(--sub);padding:5px 0;border-bottom:1px dashed var(--line)}
-  .detail-row b{color:var(--ink);font-weight:500}
-  .src{color:#9aa3b0;font-size:11px}
-  .foot{color:var(--sub);font-size:12px;text-align:center;margin-top:26px;line-height:1.8}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 14px;font-size:12px;margin-top:16px;color:#e8c98a}
+  .tools{display:grid;grid-template-columns:1fr;gap:14px}
+  a.tool{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;transition:border-color .15s,transform .15s}
+  a.tool:hover{border-color:var(--gold);transform:translateY(-2px)}
+  a.tool .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  a.tool h2{font-size:17px;margin:0;font-weight:600}
+  a.tool .badge{font-size:11px;color:#1a8a5a;background:#eef8f2;border-radius:12px;padding:2px 10px;white-space:nowrap}
+  a.tool .badge.soon{color:#8a7a2a;background:#fdf6e3}
+  a.tool p{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+  a.tool .arrow{color:var(--gold);font-size:13px;margin-top:10px;display:inline-block}
+  .sec{margin:30px 0 14px;font-size:15px;font-weight:600;color:var(--ink)}
+  .foot{color:var(--sub);font-size:12px;text-align:center;margin-top:34px;line-height:1.9}
   .foot b{color:var(--ink)}
-  .err{color:var(--red);font-size:13px;margin-top:8px;display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>年终奖计税对比器</h1>
-    <p>同样一笔年终奖，选错计税方式，可能白白多交几千块。</p>
-    <span class="tag">财政部 税务总局公告2023年第30号 · 执行至 2027-12-31</span>
+    <h1>小工具站</h1>
+    <p>打开即用、不用注册、不用装软件的实用小工具。</p>
+    <span class="tag">全本地计算 · 数据不上传 · 永久免费</span>
   </div>
 
-  <div class="card">
-    <h2>填入你的数字</h2>
-    <div class="examples">
-      <button type="button" onclick="fill(200000,24000,44000)">示例：老李 20万/2.4万</button>
-      <button type="button" onclick="fill(120000,60000,40000)">示例：小张 12万/6万</button>
-      <button type="button" onclick="fill(400000,30000,60000)">示例：高薪低奖</button>
-    </div>
-    <div class="field">
-      <label for="salary">全年工资薪金（元，不含年终奖）</label>
-      <input id="salary" type="number" min="0" step="100" placeholder="例如 200000">
-    </div>
-    <div class="field">
-      <label for="bonus">全年一次性奖金 / 年终奖（元）</label>
-      <input id="bonus" type="number" min="0" step="100" placeholder="例如 24000">
-    </div>
-    <div class="field">
-      <label for="deduction">其他扣除合计（元 / 年）</label>
-      <input id="deduction" type="number" min="0" step="100" value="0" placeholder="三险一金个人部分 + 专项附加扣除等">
-      <div class="hint">不填按 0 算。基本减除 6 万元已自动计入，不用重复填。</div>
-    </div>
-    <div class="err" id="err">请输入有效的金额（不能为负）。</div>
-    <button class="calc" type="button" onclick="calc()">算出哪种更省</button>
+  <div class="sec">现在能用的</div>
+  <div class="tools">
+    <a class="tool" href="/bonus/">
+      <div class="top"><h2>年终奖计税对比器</h2><span class="badge">已上线</span></div>
+      <p>年终奖单独计税，还是并入综合所得更划算？填工资、奖金、扣除，两种算法逐项算清，直接告诉你哪种省税、差多少钱，还提醒跳档临界点。</p>
+      <span class="arrow">打开工具 →</span>
+    </a>
   </div>
 
-  <div id="result">
-    <div class="verdict">
-      <div class="big" id="vBig"></div>
-      <div class="sub" id="vSub"></div>
-    </div>
-
-    <div class="card">
-      <h2>两种方式对比</h2>
-      <table>
-        <thead><tr><th>计税方式</th><th class="num">奖金税</th><th class="num">工资税</th><th class="num">合计税额</th></tr></thead>
-        <tbody id="cmpBody"></tbody>
-      </table>
-      <div class="note" id="cliff" style="display:none"></div>
-      <details>
-        <summary>展开逐项计算过程（含每一步政策出处）</summary>
-        <div id="detail"></div>
-      </details>
-    </div>
+  <div class="sec">马上来</div>
+  <div class="tools">
+    <a class="tool" href="#">
+      <div class="top"><h2>工资条核验器</h2><span class="badge soon">筹备中</span></div>
+      <p>对着工资条逐项核对，看有没有算错、漏项，每一笔都标出处。</p>
+    </a>
+    <a class="tool" href="#">
+      <div class="top"><h2>报价单对照器</h2><span class="badge soon">筹备中</span></div>
+      <p>两份报价单丢进来，逐项比对单价、合价、隐藏费用，谁更划算一眼看清。</p>
+    </a>
+    <a class="tool" href="#">
+      <div class="top"><h2>合同风险扫描器</h2><span class="badge soon">筹备中</span></div>
+      <p>扫一遍合同里的高风险条款，标出对你可能不利的地方，附法律依据。</p>
+    </a>
   </div>
 
   <div class="foot">
-    <p><b>政策依据</b>：财政部 税务总局公告2023年第30号；个人所得税法税率表一、第六条。</p>
-    <p>本工具全本地计算，收入数据不上传、不留存。只做机械测算与"哪种更省税"的对比，<b>不提供税务筹划意见、不代理申报</b>，实际以个人所得税 APP 汇算结果为准。单独计税一个纳税年度只能对一笔奖金使用。</p>
+    <p><b>关于本站</b>：都是自己用着顺手、顺手做成网页的小工具，免费、免注册。</p>
+    <p>所有计算都在你浏览器本地完成，输入的数据不上传、不留存。<br>工具只做机械测算，不构成专业意见，重要决策请以官方渠道或专业人士为准。</p>
   </div>
 </div>
-
-<script>
-var MONTHLY=[
- [3000,0.03,0,'公告2023-30附表·按月换算表·第1级'],
- [12000,0.10,210,'按月换算表·第2级'],
- [25000,0.20,1410,'按月换算表·第3级'],
- [35000,0.25,2660,'按月换算表·第4级'],
- [55000,0.30,4410,'按月换算表·第5级'],
- [80000,0.35,7160,'按月换算表·第6级'],
- [Infinity,0.45,15160,'按月换算表·第7级']
-];
-var ANNUAL=[
- [36000,0.03,0,'个税法·税率表一·第1级'],
- [144000,0.10,2520,'税率表一·第2级'],
- [300000,0.20,16920,'税率表一·第3级'],
- [420000,0.25,31920,'税率表一·第4级'],
- [660000,0.30,52920,'税率表一·第5级'],
- [960000,0.35,85920,'税率表一·第6级'],
- [Infinity,0.45,181920,'税率表一·第7级']
-];
-var BASIC=60000;
-var CRITICAL=[36000,144000,300000,420000,660000,960000];
-
-function lookup(amount,table){
-  for(var i=0;i<table.length;i++){if(amount<=table[i][0])return{up:table[i][0],rate:table[i][1],quick:table[i][2],src:table[i][3]};}
-  return{up:table[table.length-1][0],rate:table[table.length-1][1],quick:table[table.length-1][2],src:table[table.length-1][3]};
-}
-function taxOf(taxable,table){
-  if(taxable<=0)return 0;
-  var r=lookup(taxable,table);
-  return taxable*r.rate-r.quick;
-}
-function separate(bonus){
-  if(bonus<=0)return{tax:0,rate:0,quick:0,perMonth:0,src:'奖金为0，不纳税'};
-  var pm=bonus/12;var r=lookup(pm,MONTHLY);
-  return{tax:bonus*r.rate-r.quick,rate:r.rate,quick:r.quick,perMonth:pm,src:'奖金÷12查按月表→'+r.src};
-}
-function compare(salary,bonus,deduction){
-  var s=separate(bonus);
-  var salTaxable=salary-BASIC-deduction;
-  var salTax=taxOf(salTaxable,ANNUAL);
-  var sepTotal=s.tax+salTax;
-  var merTaxable=salary+bonus-BASIC-deduction;
-  var merTotal=taxOf(merTaxable,ANNUAL);
-  var ml=lookup(Math.max(merTaxable,0),ANNUAL);
-  var diff=Math.abs(sepTotal-merTotal);
-  var better,verdict;
-  if(diff<0.01){better='same';verdict='两种方式税额基本相同（差不到 1 分），任选其一。';}
-  else if(sepTotal<merTotal){better='sep';verdict='单独计税更划算。';}
-  else{better='merged';verdict='并入综合所得更划算。';}
-  var cliff=null;
-  for(var i=0;i<CRITICAL.length;i++){if(bonus===CRITICAL[i]){cliff='奖金正好 '+fmt(CRITICAL[i])+' 元，处于单独计税跳档临界点：再多发 1 元会跳到下一档，税后反而可能更少。';break;}}
-  return{s:s,salTaxable:salTaxable,salTax:salTax,sepTotal:sepTotal,merTaxable:merTaxable,merTotal:merTotal,ml:ml,diff:diff,better:better,verdict:verdict,cliff:cliff};
-}
-function fmt(n){return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:0});}
-function money(n){return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function pct(r){return (r*100)+'%';}
-
-function fill(s,b,d){
-  document.getElementById('salary').value=s;
-  document.getElementById('bonus').value=b;
-  document.getElementById('deduction').value=d;
-}
-
-function calc(){
-  var salary=parseFloat(document.getElementById('salary').value);
-  var bonus=parseFloat(document.getElementById('bonus').value);
-  var deduction=parseFloat(document.getElementById('deduction').value||'0');
-  var err=document.getElementById('err');
-  if(isNaN(salary)||isNaN(bonus)||isNaN(deduction)||salary<0||bonus<0||deduction<0){
-    err.style.display='block';document.getElementById('result').style.display='none';return;
-  }
-  err.style.display='none';
-  var r=compare(salary,bonus,deduction);
-
-  var big=document.getElementById('vBig'),sub=document.getElementById('vSub');
-  if(r.better==='same'){
-    big.textContent='两种方式差不多';
-    big.className='big';
-    sub.textContent=r.verdict;
-  }else{
-    var name=r.better==='sep'?'单独计税':'并入综合所得';
-    big.textContent='选'+name+'，省 '+money(r.diff)+' 元';
-    big.className='big win';
-    sub.textContent=r.verdict+'（两种算法相差 '+money(r.diff)+' 元）';
-  }
-
-  var sepWin=r.better==='sep',merWin=r.better==='merged';
-  document.getElementById('cmpBody').innerHTML=
-    '<tr><td class="'+(sepWin?'win':'lose')+'">单独计税'+(sepWin?' ✓ 更省':'')+'</td>'+
-    '<td class="num">'+money(r.s.tax)+'</td><td class="num">'+money(r.salTax)+'</td>'+
-    '<td class="num '+(sepWin?'win':'')+'">'+money(r.sepTotal)+'</td></tr>'+
-    '<tr><td class="'+(merWin?'win':'lose')+'">并入综合所得'+(merWin?' ✓ 更省':'')+'</td>'+
-    '<td class="num">—</td><td class="num">—</td>'+
-    '<td class="num '+(merWin?'win':'')+'">'+money(r.merTotal)+'</td></tr>';
-
-  var cliff=document.getElementById('cliff');
-  if(r.cliff){cliff.textContent='提醒：'+r.cliff;cliff.style.display='block';}
-  else{cliff.style.display='none';}
-
-  var d=document.getElementById('detail');
-  d.innerHTML=
-    '<div class="detail-row"><b>方案A · 单独计税</b></div>'+
-    '<div class="detail-row">奖金 ÷ 12 = '+money(r.s.perMonth)+' 元 → 税率 '+pct(r.s.rate)+'，速算扣除 '+fmt(r.s.quick)+' <span class="src">（'+r.s.src+'）</span></div>'+
-    '<div class="detail-row">奖金税额 = '+fmt(bonus)+' × '+pct(r.s.rate)+' − '+fmt(r.s.quick)+' = <b>'+money(r.s.tax)+' 元</b></div>'+
-    '<div class="detail-row">工资应纳税所得额 = '+fmt(salary)+' − '+fmt(BASIC)+' − '+fmt(deduction)+' = '+fmt(r.salTaxable)+' 元</div>'+
-    '<div class="detail-row">工资税额 = <b>'+money(r.salTax)+' 元</b>（'+lookup(Math.max(r.salTaxable,0),ANNUAL).src+'）</div>'+
-    '<div class="detail-row">合计 = '+money(r.s.tax)+' + '+money(r.salTax)+' = <b>'+money(r.sepTotal)+' 元</b></div>'+
-    '<div class="detail-row" style="margin-top:8px"><b>方案B · 并入综合所得</b></div>'+
-    '<div class="detail-row">综合所得 = '+fmt(salary)+' + '+fmt(bonus)+' = '+fmt(salary+bonus)+' 元</div>'+
-    '<div class="detail-row">应纳税所得额 = '+fmt(salary+bonus)+' − '+fmt(BASIC)+' − '+fmt(deduction)+' = '+fmt(r.merTaxable)+' 元</div>'+
-    '<div class="detail-row">税率 '+pct(r.ml.rate)+'，速算扣除 '+fmt(r.ml.quick)+' <span class="src">（'+r.ml.src+'）</span></div>'+
-    '<div class="detail-row">全年税额 = <b>'+money(r.merTotal)+' 元</b></div>';
-
-  document.getElementById('result').style.display='block';
-  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function selftest(){
-  var a=compare(200000,24000,44000);
-  var b=compare(120000,60000,40000);
-  var ok=Math.abs(a.s.tax-720)<0.01 && Math.abs(a.salTax-7080)<0.01 && Math.abs(a.sepTotal-7800)<0.01 && Math.abs(a.merTotal-9480)<0.01 && a.better==='sep';
-  ok=ok && Math.abs(b.s.tax-5790)<0.01 && Math.abs(b.salTax-600)<0.01 && Math.abs(b.sepTotal-6390)<0.01 && Math.abs(b.merTotal-5480)<0.01 && b.better==='merged';
-  return ok;
-}
-</script>
 </body>
 </html>
